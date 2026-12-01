@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RetroGame Store</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <div id="login" class="login-contenedor">
+        <div class="login-panel">
+            <h2>RetroGame <span>Store</span></h2>
+            <p>Inicia sesión para administrar el inventario</p>
+
+            <form id="formLogin">
+                <label>Correo electrónico</label>
+                <input type="email" id="correo" placeholder="Correo electrónico" required>
+
+                <label>Contraseña</label>
+                <input type="password" id="contrasena" placeholder="Contraseña" required>
+
+                <button type="submit">Iniciar sesión</button>
+            </form>
+
+            <p id="mensajeLogin"></p>
+        </div>
+    </div>
+
+    <div class="contenedor" id="sistema" hidden>
+
+        <aside class="sidebar">
+            <h2>RetroGame <span>Store</span></h2>
+
+            <nav>
+                <button onclick="mostrarSeccion('inicio')">Inicio</button>
+                <button onclick="mostrarSeccion('inventario')">Inventario</button>
+                <button onclick="mostrarSeccion('ventas')">Ventas</button>
+                <button onclick="mostrarSeccion('historial')">Historial</button>
+                <button onclick="cerrarSesion()">Cerrar sesión</button>
+            </nav>
+        </aside>
+
+        <main class="contenido">
+
+            <section id="inicio" class="seccion activa">
+                <h1>Panel principal</h1>
+                <p>Bienvenido a RetroGame Store</p>
+
+                <div class="estadisticas">
+                    <div class="card-stat">
+                        <h3>Productos</h3>
+                        <p id="totalProductos">0</p>
+                    </div>
+
+                    <div class="card-stat">
+                        <h3>Existencias</h3>
+                        <p id="totalStock">0</p>
+                    </div>
+
+                    <div class="card-stat">
+                        <h3>Ventas realizadas</h3>
+                        <p id="totalVentas">0</p>
+                    </div>
+
+                    <div class="card-stat">
+                        <h3>Dinero vendido</h3>
+                        <p id="dineroVendido">$0</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="inventario" class="seccion">
+                <h1>Inventario</h1>
+
+                <div class="panel">
+                    <h2>Agregar videojuego</h2>
+
+                    <form id="formProducto">
+                        <input type="hidden" id="productoId">
+
+                        <label>Nombre del videojuego</label>
+                        <input type="text" id="nombre" placeholder="Nombre del videojuego" required>
+
+                        <label>Plataforma</label>
+                        <select id="plataforma" required>
+                            <option value="">Selecciona una plataforma</option>
+                            <option>PlayStation</option>
+                            <option>Xbox</option>
+                            <option>Nintendo Switch</option>
+                            <option>PC</option>
+                            <option>Nintendo 64</option>
+                            <option>Super Nintendo</option>
+                        </select>
+
+                        <label>Categoría</label>
+                        <select id="categoria" required>
+                            <option value="">Selecciona una categoría</option>
+                            <option>Acción</option>
+                            <option>Aventura</option>
+                            <option>Deportes</option>
+                            <option>RPG</option>
+                            <option>Plataformas</option>
+                            <option>Otros</option>
+                        </select>
+
+                        <label>Precio</label>
+                        <input type="number" id="precio" placeholder="Precio" min="0.01" step="0.01" required>
+
+                        <label>Existencias</label>
+                        <input type="number" id="stock" placeholder="Cantidad disponible" min="0" step="1" required>
+
+                        <label>Descripción</label>
+                        <textarea id="descripcion" placeholder="Descripción del videojuego"></textarea>
+
+                        <button type="submit" id="botonGuardar">Agregar videojuego</button>
+                    </form>
+                </div>
+
+                <div class="panel">
+                    <h2>Lista de videojuegos</h2>
+
+                    <input type="text" id="buscar" placeholder="Buscar videojuego...">
+
+                    <div class="tabla-contenedor">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Nombre</th>
+                                    <th>Plataforma</th>
+                                    <th>Precio</th>
+                                    <th>Stock</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tablaProductos"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section id="ventas" class="seccion">
+                <h1>Registrar venta</h1>
+
+                <div class="panel">
+                    <form id="formVenta">
+
+                        <label>Videojuego</label>
+                        <select id="videojuegoVenta" required>
+                            <option value="">Selecciona un videojuego</option>
+                        </select>
+
+                        <label>Cantidad</label>
+                        <input type="number" id="cantidadVenta" min="1" step="1" required>
+
+                        <button type="submit">Registrar venta</button>
+                    </form>
+                </div>
+            </section>
+
+            <section id="historial" class="seccion">
+                <h1>Historial de ventas</h1>
+
+                <div class="panel">
+                    <div class="tabla-contenedor">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Videojuego</th>
+                                    <th>Cantidad</th>
+                                    <th>Total</th>
+                                    <th>Fecha</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tablaVentas"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js"></script>
+</body>
+</html>
